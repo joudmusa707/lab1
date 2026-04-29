@@ -8,11 +8,14 @@ function App() {
     setContacts([...contacts, newContact]);
     console.log(contacts);
   };
-  function deleteContact({ name }) {}
+  function deleteContact(oldContact) {
+    setContacts(contacts.filter((newContacts) => newContacts !== oldContact));
+  }
   return (
     <>
+      <h1 style={{ textAlign: "center" }}>Contact Manager App</h1>
       <Form addContact={addContact} />
-      <List contacts={contacts} />
+      <List contacts={contacts} deleteContact={deleteContact} />
     </>
   );
 }
